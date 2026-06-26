@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Calibration Matrix - CareerGuide AI</title>
+
+    <!-- Global CSS Framework Dependencies -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --bg-dark: #020617;
+            --card-bg: rgba(7, 12, 31, 0.6);
+            --border-glow: rgba(99, 102, 241, 0.15);
+            --accent-blue: #3b82f6;
+            --gradient-text: linear-gradient(135deg, #a78bfa 0%, #3b82f6 100%);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Sync navbar link adjustments */
+        .navbar-nav .nav-link {
+            transition: color 0.2s ease;
+        }
+
+        .disabled-nav {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Feature Content Card Layouts */
+        .feature-showcase-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Calibration Interactive Mini-Game Framework */
+        .game-arena-wrapper {
+            width: 100%;
+            height: 360px;
+            background: #090d1f;
+            border: 2px dashed rgba(99, 102, 241, 0.3);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .target-node {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            background: radial-gradient(circle, #3b82f6 0%, #6366f1 70%);
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.8);
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+        }
+
+        .focus-tracking-box {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: rgba(167, 139, 250, 0.2);
+            border: 2px dashed #a78bfa;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(167, 139, 250, 0.4);
+            transform: translate(-50%, -50%);
+            transition: top 0.6s linear, left 0.6s linear;
+        }
+
+        .rhythm-digit-display {
+            font-size: 84px;
+            font-weight: 800;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            line-height: 360px;
+            user-select: none;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+            border: none;
+            color: white;
+            font-weight: 500;
+            padding: 14px 30px;
+            border-radius: 50px;
+            transition: all 0.2s ease;
+        }
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Integrated Homepage Navigation Bar Bar -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="logo.png" alt="Logo" class="logo-img">
+                <span class="brand-text">
+                    CareerGuide <span class="ai-text">AI</span>
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#" id="nav-assessment-tab">AI Assessment</a></li>
+                    <li class="nav-item"><a class="nav-link disabled-nav" href="aura.html" id="nav-workspace-tab">Workspace</a></li>
+                    <li class="nav-item"><a class="nav-link disabled-nav" href="aura.html" id="nav-careermatch-tab">Career Match</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                </ul>
+
+                <div class="d-flex gap-3">
+                    <a href="#" class="btn login-btn">Login</a>
+                    <a href="#" class="btn start-btn">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Arena Section -->
+    <div class="container pt-5 min-vh-100 d-flex flex-column justify-content-center">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8">
+                
+                <!-- Stage 1: Intro Splash Screen Terminal -->
+                <div id="welcomeStage" class="feature-showcase-card p-5 text-center">
+                    <div class="mb-4 text-primary display-4"><i class="fa-solid fa-gamepad"></i></div>
+                    <h2 class="fw-bold text-white mb-3">System Calibration Terminal</h2>
+                    <p class="text-secondary mb-4">
+                        Initialize your core learning vectors via live interactive challenges. The engine parses three behavioral experiments to synthesize real-world performance metrics.
+                    </p>
+                    <button onclick="advanceToNextGameSegment()" class="btn action-btn px-5">Launch Game 1 (Skill Track)</button>
+                </div>
+
+                <!-- Stage 2: Main Play Active Segment Screen -->
+                <div id="gameStage" class="feature-showcase-card p-4 p-sm-5" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-primary px-3 py-2 rounded-pill" id="gameModeTag">PHASE 1: SKILL METRIC</span>
+                        <span class="badge bg-danger px-3 py-2 rounded-pill" id="timerLabel">Time Left: 10s</span>
+                    </div>
+                    <div class="game-arena-wrapper mb-4" id="arenaContainer"></div>
+                    <p class="text-secondary small text-center" id="gameInstructionText">Instruction text updates live...</p>
+                </div>
+
+                <!-- Stage 3: Compilation Final Metrics Results Screen -->
+                <div id="resultStage" class="feature-showcase-card p-5 text-center" style="display: none;">
+                    <div class="text-success display-3 mb-3"><i class="fa-solid fa-square-poll-vertical"></i></div>
+                    <h3 class="fw-bold text-white mb-2">Metrics Compiled Successfully</h3>
+                    <p class="text-secondary mb-4">The telemetry loops have safely parsed and written your vector scores to storage.</p>
+                    <a href="aura.html" class="btn action-btn px-5">View Dynamic Aura Field &rarr;</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Application Logics Framework -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentPhase = 0; 
+        let phaseTimer = 10;
+        let globalCountdownInterval;
+        let internalEngineLoop;
+
+        let rawGameHits = 0;
+        let rawFocusTicksInBound = 0;
+        let rawFocusTicksTotal = 0;
+        let rawConsistencyValidMatches = 0;
+        let currentFlashDigit = 0;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const data = localStorage.getItem('careerguide_user_analytics');
+            if (data) {
+                const parsed = JSON.parse(data);
+                if (parsed.isCompleted) {
+                    document.getElementById('nav-workspace-tab').classList.remove('disabled-nav');
+                    document.getElementById('nav-careermatch-tab').classList.remove('disabled-nav');
+                }
+            }
+        });
+
+        function advanceToNextGameSegment() {
+            clearInterval(globalCountdownInterval);
+            clearInterval(internalEngineLoop);
+            document.getElementById('arenaContainer').innerHTML = "";
+            phaseTimer = 10;
+            currentPhase++;
+
+            if(currentPhase === 1) {
+                document.getElementById('welcomeStage').style.display = "none";
+                document.getElementById('gameStage').style.display = "block";
+                document.getElementById('gameModeTag').className = "badge bg-primary px-3 py-2 rounded-pill";
+                document.getElementById('gameModeTag').innerText = "PHASE 1: EVALUATING SKILL";
+                document.getElementById('gameInstructionText').innerText = "Click the pulsing node structures immediately as they spawn across the coordinate map.";
+                initializeSkillGameEngine();
+            } 
+            else if(currentPhase === 2) {
+                document.getElementById('gameModeTag').style.backgroundColor = "#a78bfa";
+                document.getElementById('gameModeTag').innerText = "PHASE 2: EVALUATING FOCUS";
+                document.getElementById('gameInstructionText').innerText = "Keep your mouse pointer locked completely inside the perimeter bounding box as it transitions across coordinates.";
+                initializeFocusGameEngine();
+            } 
+            else if(currentPhase === 3) {
+                document.getElementById('gameModeTag').className = "badge bg-success px-3 py-2 rounded-pill";
+                document.getElementById('gameModeTag').innerText = "PHASE 3: EVALUATING CONSISTENCY";
+                document.getElementById('gameInstructionText').innerText = "Press the SPACEBAR on your keyboard exclusively when an EVEN digit displays inside the terminal matrix loop.";
+                initializeConsistencyGameEngine();
+            } 
+            else {
+                finalizeTelemetryCalculation();
+            }
+
+            if(currentPhase <= 3) {
+                document.getElementById('timerLabel').innerText = `Time Left: ${phaseTimer}s`;
+                globalCountdownInterval = setInterval(() => {
+                    phaseTimer--;
+                    document.getElementById('timerLabel').innerText = `Time Left: ${phaseTimer}s`;
+                    if(phaseTimer <= 0) {
+                        advanceToNextGameSegment();
+                    }
+                }, 1000);
+            }
+        }
+
+        function initializeSkillGameEngine() {
+            function spawnNode() {
+                const arena = document.getElementById('arenaContainer');
+                arena.innerHTML = "";
+                const target = document.createElement('div');
+                target.className = "target-node";
+                const x = Math.random() * (arena.clientWidth - 60) + 30;
+                const y = Math.random() * (arena.clientHeight - 60) + 30;
+                target.style.left = `${x}px`;
+                target.style.top = `${y}px`;
+                target.onclick = () => { rawGameHits++; spawnNode(); };
+                arena.appendChild(target);
+            }
+            spawnNode();
+        }
+
+        function initializeFocusGameEngine() {
+            const arena = document.getElementById('arenaContainer');
+            const box = document.createElement('div');
+            box.className = "focus-tracking-box";
+            box.style.left = "50%";
+            box.style.top = "50%";
+            arena.appendChild(box);
+
+            let mouseInBounds = false;
+            box.onmouseenter = () => { mouseInBounds = true; };
+            box.onmouseleave = () => { mouseInBounds = false; };
+
+            internalEngineLoop = setInterval(() => {
+                const x = Math.random() * (arena.clientWidth - 80) + 40;
+                const y = Math.random() * (arena.clientHeight - 80) + 40;
+                box.style.left = `${x}px`;
+                box.style.top = `${y}px`;
+            }, 700);
+
+            const physicsFrameAudit = setInterval(() => {
+                rawFocusTicksTotal++;
+                if(mouseInBounds) rawFocusTicksInBound++;
+                if(phaseTimer <= 0) clearInterval(physicsFrameAudit);
+            }, 50);
+        }
+
+        function initializeConsistencyGameEngine() {
+            const arena = document.getElementById('arenaContainer');
+            const numericLabel = document.createElement('div');
+            numericLabel.className = "rhythm-digit-display";
+            arena.appendChild(numericLabel);
+
+            function flashNewDigit() {
+                currentFlashDigit = Math.floor(Math.random() * 9) + 1;
+                numericLabel.innerText = currentFlashDigit;
+            }
+            flashNewDigit();
+            internalEngineLoop = setInterval(flashNewDigit, 800);
+
+            window.onkeydown = function(event) {
+                if(event.code === "Space" && currentPhase === 3) {
+                    event.preventDefault();
+                    if(currentFlashDigit % 2 === 0) {
+                        rawConsistencyValidMatches++;
+                    } else {
+                        rawConsistencyValidMatches = Math.max(0, rawConsistencyValidMatches - 1);
+                    }
+                }
+            };
+        }
+
+        function finalizeTelemetryCalculation() {
+            let calculatedSkill = Math.min(Math.round((rawGameHits / 10) * 100), 100);
+            if(calculatedSkill === 0) calculatedSkill = 35;
+
+            let calculatedFocus = rawFocusTicksTotal > 0 ? Math.round((rawFocusTicksInBound / rawFocusTicksTotal) * 100) : 40;
+            if(calculatedFocus < 20) calculatedFocus = 45;
+
+            let calculatedConsistency = Math.min(Math.round((rawConsistencyValidMatches / 6) * 100), 100);
+            if(calculatedConsistency === 0) calculatedConsistency = 50;
+
+            const structuredDataPayload = {
+                focusValue: calculatedFocus,
+                skillValue: calculatedSkill,
+                consistencyValue: calculatedConsistency,
+                totalPlatformPoints: (rawGameHits * 15) + (rawConsistencyValidMatches * 20),
+                isCompleted: true
+            };
+
+            localStorage.setItem('careerguide_user_analytics', JSON.stringify(structuredDataPayload));
+
+            document.getElementById('nav-workspace-tab').classList.remove('disabled-nav');
+            document.getElementById('nav-careermatch-tab').classList.remove('disabled-nav');
+
+            document.getElementById('gameStage').style.display = "none";
+            document.getElementById('resultStage').style.display = "block";
+        }
+    </script>
+</body>
+</html>

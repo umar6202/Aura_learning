@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Aura Score - CareerGuide AI</title>
+
+    <!-- Global CSS Framework Dependencies -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --bg-dark: #020617;
+            --card-bg: rgba(7, 12, 31, 0.6);
+            --border-glow: rgba(99, 102, 241, 0.15);
+            --gradient-text: linear-gradient(135deg, #a78bfa 0%, #3b82f6 100%);
+            --text-purple: #a78bfa;
+            --aura-focus: #3b82f6;
+            --aura-skill: #a78bfa;
+            --aura-consistency: #10b981;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Sync navbar link adjustments */
+        .navbar-nav .nav-link {
+            transition: color 0.2s ease;
+        }
+
+        .disabled-nav {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Feature Card Elements Styles Framework */
+        .feature-showcase-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .aura-display-container {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .aura-pulse-orb {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.4) 0%, rgba(59, 130, 246, 0.2) 50%, rgba(0,0,0,0) 75%);
+            filter: blur(10px);
+            animation: auraGlowFloat 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes auraGlowFloat {
+            0% { transform: scale(0.95); opacity: 0.7; filter: blur(10px); }
+            100% { transform: scale(1.15); opacity: 0.95; filter: blur(18px); }
+        }
+
+        .aura-score-data {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+        }
+
+        .gradient-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .metric-slider-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .milestone-badge-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .milestone-badge-item.unlocked {
+            background: rgba(167, 139, 250, 0.06);
+            border-color: rgba(167, 139, 250, 0.2);
+        }
+        .milestone-badge-item.unlocked i { color: #f59e0b; }
+        .milestone-badge-item.locked { opacity: 0.3; }
+
+        .vector-trend-svg { overflow: visible; }
+        .aura-polygon-base { fill: rgba(99, 102, 241, 0.08); stroke: rgba(255, 255, 255, 0.1); stroke-width: 1; }
+        .aura-polygon-live { fill: url(#auraGradientFill); stroke: #a78bfa; stroke-width: 2.5; stroke-linejoin: round; }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Integrated Homepage Navigation Bar Bar -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="logo.png" alt="Logo" class="logo-img">
+                <span class="brand-text">
+                    CareerGuide <span class="ai-text">AI</span>
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="assessment.html" id="nav-assessment-tab">AI Assessment</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#" id="nav-workspace-tab" onclick="switchDashboardView('workspace')">Workspace</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" id="nav-careermatch-tab" onclick="switchDashboardView('careermatch')">Career Match</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                </ul>
+
+                <div class="d-flex gap-3">
+                    <a href="#" class="btn login-btn">Login</a>
+                    <a href="#" class="btn start-btn">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container position-relative z-3 pt-5 pb-5 min-vh-100 d-flex flex-column justify-content-center">
+        
+        <!-- Workspace Segment Container View Panel -->
+        <div id="section-workspace-engine" class="row g-4 align-items-center justify-content-center mb-5 animate-fade-in">
+            <div class="col-lg-4 text-center text-lg-start">
+                <h1 class="fw-bold display-5 text-white mb-3">Your Progress <span class="gradient-text">Aura Matrix</span></h1>
+                <p class="text-secondary mb-4">This dynamic footprint automatically updates its geometric paths using the telemetry metrics compiled from your real game actions.</p>
+
+                <div class="feature-showcase-card p-4 mb-4 text-center">
+                    <div class="aura-display-container">
+                        <div class="aura-pulse-orb" id="liveAuraOrb"></div>
+                        <div class="aura-score-data">
+                            <span class="text-white-50 text-uppercase small fw-medium d-block mb-1">Current Tier</span>
+                            <h2 class="fw-bold text-white mb-0" id="auraRankLabel">Calculating...</h2>
+                            <h1 class="display-4 fw-black gradient-text my-1" id="totalAuraScore">0</h1>
+                            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill mt-2" id="auraTierBadge">+0 Aura/hr</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center text-lg-start">
+                    <a href="assessment.html" class="btn btn-outline-secondary rounded-pill px-4 btn-sm"><i class="fa-solid fa-rotate me-2"></i>Recalibrate System</a>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="feature-showcase-card p-4 p-sm-5">
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6 d-flex flex-column align-items-center justify-content-center border-end border-secondary border-opacity-10 pe-md-4">
+                            <h5 class="fw-bold text-white mb-4 w-100 text-center">Dynamic Vector Field</h5>
+                            <svg viewBox="0 0 220 220" class="vector-trend-svg" width="100%" style="max-width: 210px;">
+                                <defs>
+                                    <linearGradient id="auraGradientFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="rgba(167, 139, 250, 0.4)" />
+                                        <stop offset="100%" stop-color="rgba(59, 130, 246, 0.1)" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="110" cy="110" r="90" class="aura-polygon-base" />
+                                <circle cx="110" cy="110" r="60" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                                <circle cx="110" cy="110" r="30" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                                <line x1="110" y1="110" x2="110" y2="15" stroke="rgba(255,255,255,0.15)" stroke-dasharray="2,2" />
+                                <line x1="110" y1="110" x2="192" y2="158" stroke="rgba(255,255,255,0.15)" stroke-dasharray="2,2" />
+                                <line x1="110" y1="110" x2="28" y2="158" stroke="rgba(255,255,255,0.15)" stroke-dasharray="2,2" />
+                                <text x="110" y="10" fill="#3b82f6" font-size="9" font-weight="700" text-anchor="middle">FOCUS</text>
+                                <text x="202" y="168" fill="#a78bfa" font-size="9" font-weight="700" text-anchor="middle">SKILL</text>
+                                <text x="18" y="168" fill="#10b981" font-size="9" font-weight="700" text-anchor="middle">CONSISTENCY</text>
+                                <polygon id="liveVectorPolygon" points="" class="aura-polygon-live" />
+                                <circle id="dotFocus" cx="110" cy="110" r="4.5" fill="#3b82f6" stroke="#fff" stroke-width="1" />
+                                <circle id="dotSkill" cx="110" cy="110" r="4.5" fill="#a78bfa" stroke="#fff" stroke-width="1" />
+                                <circle id="dotConsistency" cx="110" cy="110" r="4.5" fill="#10b981" stroke="#fff" stroke-width="1" />
+                            </svg>
+                        </div>
+
+                        <div class="col-md-6 ps-md-4 d-flex flex-column gap-3 justify-content-center">
+                            <div class="metric-slider-card">
+                                <div class="d-flex justify-content-between mb-1"><span class="small text-white-50">Focus Vector</span><span class="text-primary fw-bold" id="valFocus">0%</span></div>
+                            </div>
+                            <div class="metric-slider-card">
+                                <div class="d-flex justify-content-between mb-1"><span class="small text-white-50">Skill Vector</span><span style="color: var(--text-purple);" class="fw-bold" id="valSkill">0%</span></div>
+                            </div>
+                            <div class="metric-slider-card">
+                                <div class="d-flex justify-content-between mb-1"><span class="small text-white-50">Consistency Vector</span><span class="text-success fw-bold" id="valConsistency">0%</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-top border-secondary border-opacity-10">
+                        <h5 class="fw-bold text-white mb-3">Unlocked Achievements</h5>
+                        <div class="row g-3">
+                            <div class="col-sm-6 col-md-4"><div class="milestone-badge-item locked" id="badgeStreak"><i class="fa-solid fa-fire fs-4 me-2"></i><span class="small fw-bold">7-Day Blitz</span></div></div>
+                            <div class="col-sm-6 col-md-4"><div class="milestone-badge-item locked" id="badgeDeepWork"><i class="fa-solid fa-bolt fs-4 me-2"></i><span class="small fw-bold">Deep Work</span></div></div>
+                            <div class="col-sm-6 col-md-4"><div class="milestone-badge-item locked" id="badgeGrandmaster"><i class="fa-solid fa-crown fs-4 me-2"></i><span class="small fw-bold">Aura Master</span></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Career Match Alignment Segment View Panel -->
+        <div id="section-careermatch-engine" class="w-100 text-center animate-fade-in d-none">
+            <div class="mb-5">
+                <h2 class="fw-bold fs-2 text-white mb-2">Automated Career Match Engine</h2>
+                <p class="text-secondary small max-width-600 mx-auto opacity-75">Syncing your cognitive profile footprints with modern real-world roles.</p>
+            </div>
+            <div class="row g-4 justify-content-center text-start">
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-showcase-card p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge bg-dark rounded text-secondary py-1.5 px-2.5">70% Match</span>
+                                <i class="fa-solid fa-code text-secondary fs-5"></i>
+                            </div>
+                            <h5 class="text-white fw-bold mb-2">Frontend Web Developer</h5>
+                            <p class="text-secondary small lh-lg mb-4">Engineering interactive single-page interfaces, fluid semantic DOM structures, and performance state machines.</p>
+                        </div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <span class="badge bg-secondary p-1.5 fw-normal">HTML5</span>
+                            <span class="badge bg-secondary p-1.5 fw-normal">CSS3 Grid</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-showcase-card p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge bg-dark rounded text-secondary py-1.5 px-2.5">85% Match</span>
+                                <i class="fa-solid fa-bezier-curve text-secondary fs-5"></i>
+                            </div>
+                            <h5 class="text-white fw-bold mb-2">UI/UX Interface Architect</h5>
+                            <p class="text-secondary small lh-lg mb-4">Designing digital product wireframes, responsive prototyping layouts, and modern glassmorphism design systems.</p>
+                        </div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <span class="badge bg-secondary p-1.5 fw-normal">Typography</span>
+                            <span class="badge bg-secondary p-1.5 fw-normal">Wireframing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script Application Logics Framework -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const FALLBACK = { focusValue: 50, skillValue: 50, consistencyValue: 50, totalPlatformPoints: 100, isCompleted: false };
+        let activeUserData = FALLBACK;
+
+        function loadMetricsAndRender() {
+            const record = localStorage.getItem('careerguide_user_analytics');
+            activeUserData = record ? JSON.parse(record) : FALLBACK;
+
+            const navWorkspace = document.getElementById('nav-workspace-tab');
+            const navCareerMatch = document.getElementById('nav-careermatch-tab');
+            
+            if (!activeUserData.isCompleted) {
+                navWorkspace.classList.add('disabled-nav');
+                navCareerMatch.classList.add('disabled-nav');
+            } else {
+                navWorkspace.classList.remove('disabled-nav');
+                navCareerMatch.classList.remove('disabled-nav');
+            }
+
+            document.getElementById('valFocus').innerText = activeUserData.focusValue + '%';
+            document.getElementById('valSkill').innerText = activeUserData.skillValue + '%';
+            document.getElementById('valConsistency').innerText = activeUserData.consistencyValue + '%';
+
+            // Vector map geometric charting mathematical algorithms
+            const fRad = (activeUserData.focusValue / 100) * 95;
+            const fX = 110; const fY = 110 - fRad;
+            const sRad = (activeUserData.skillValue / 100) * 95;
+            const sX = 110 + (sRad * Math.sin(120 * Math.PI / 180));
+            const sY = 110 - (sRad * Math.cos(120 * Math.PI / 180));
+            const cRad = (activeUserData.consistencyValue / 100) * 95;
+            const cX = 110 + (cRad * Math.sin(240 * Math.PI / 180));
+            const cY = 110 - (cRad * Math.cos(240 * Math.PI / 180));
+
+            document.getElementById('liveVectorPolygon').setAttribute('points', `${fX},${fY} ${sX},${sY} ${cX},${cY}`);
+            document.getElementById('dotFocus').setAttribute('cx', fX); document.getElementById('dotFocus').setAttribute('cy', fY);
+            document.getElementById('dotSkill').setAttribute('cx', sX); document.getElementById('dotSkill').setAttribute('cy', sY);
+            document.getElementById('dotConsistency').setAttribute('cx', cX); document.getElementById('dotConsistency').setAttribute('cy', cY);
+
+            const totalScore = Math.round((activeUserData.focusValue * 3.2) + (activeUserData.skillValue * 4.5) + (activeUserData.consistencyValue * 2.8)) + activeUserData.totalPlatformPoints;
+            document.getElementById('totalAuraScore').innerText = totalScore;
+
+            let rank = "Initiate Adept"; let speed = "+4.5 Aura/hr";
+            if(totalScore > 750) { rank = "Grand Sovereign"; speed = "+24.8 Aura/hr"; }
+            else if(totalScore > 450) { rank = "Elite Scholar"; speed = "+14.1 Aura/hr"; }
+
+            document.getElementById('auraRankLabel').innerText = rank;
+            document.getElementById('auraTierBadge').innerText = speed;
+
+            if(activeUserData.consistencyValue >= 70) document.getElementById('badgeStreak').className = "milestone-badge-item unlocked";
+            if(activeUserData.focusValue >= 80) document.getElementById('badgeDeepWork').className = "milestone-badge-item unlocked";
+            if(activeUserData.focusValue >= 80 && activeUserData.skillValue >= 80) document.getElementById('badgeGrandmaster').className = "milestone-badge-item unlocked";
+        }
+
+        function switchDashboardView(targetPanelKey) {
+            if (!activeUserData.isCompleted) return;
+
+            const sectWorkspace = document.getElementById('section-workspace-engine');
+            const sectCareerMatch = document.getElementById('section-careermatch-engine');
+            const navWorkspace = document.getElementById('nav-workspace-tab');
+            const navCareerMatch = document.getElementById('nav-careermatch-tab');
+
+            sectWorkspace.classList.add('d-none');
+            sectCareerMatch.classList.add('d-none');
+            navWorkspace.classList.remove('active');
+            navCareerMatch.classList.remove('active');
+
+            if (targetPanelKey === 'workspace') {
+                sectWorkspace.classList.remove('d-none');
+                navWorkspace.classList.add('active');
+            } else if (targetPanelKey === 'careermatch') {
+                sectCareerMatch.classList.remove('d-none');
+                navCareerMatch.classList.add('active');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', loadMetricsAndRender);
+    </script>
+</body>
+</html>

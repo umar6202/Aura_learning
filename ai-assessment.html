@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assessment & Skill Scan - Aura Learning</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Glassmorphic Options & Interactive State Styles */
+        .quiz-option-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            padding: 14px 20px;
+            text-align: left;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+        .quiz-option-btn:hover {
+            background: rgba(168, 85, 247, 0.05);
+            border-color: rgba(168, 85, 247, 0.4);
+            color: #fff;
+        }
+        /* Custom router alignment styles */
+        .disabled-nav {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body style="background: #020617; color: #ffffff; font-family: 'Poppins', sans-serif;">
+
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="logo.png" alt="Logo" class="logo-img">
+                <span class="brand-text">
+                    CareerGuide <span class="ai-text">AI</span>
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto" id="main-nav-links">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#" id="nav-assessment-tab" onclick="switchDashboardView('assessment')">AI Assessment</a></li>
+                    <li class="nav-item"><a class="nav-link disabled-nav" href="#" id="nav-workspace-tab" onclick="switchDashboardView('workspace')">Workspace</a></li>
+                    <li class="nav-item"><a class="nav-link disabled-nav" href="#" id="nav-careermatch-tab" onclick="switchDashboardView('careermatch')">Career Match</a></li>
+                </ul>
+                <div class="d-flex gap-3">
+                    <a href="#" class="btn login-btn">Login</a>
+                    <a href="#" class="btn start-btn">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5 position-relative min-vh-100 d-flex align-items-center">
+        <div class="bg-glow glow-1" style="top: 20%; right: -50px; opacity: 0.15;"></div>
+        <div class="bg-glow glow-2" style="bottom: 10%; left: -100px; opacity: 0.15;"></div>
+
+        <div class="container position-relative z-3">
+            
+            <div id="section-assessment-engine" class="text-center w-100">
+                <div class="mb-4">
+                    <h2 class="fw-bold fs-2 text-white mb-2">AI Skill Scan</h2>
+                    <p class="text-secondary small max-width-600 mx-auto opacity-75">
+                        Establishing your dynamic baseline to generate your personalized learning roadmap.
+                    </p>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-md-10 col-lg-7">
+                        <div class="glass-card assessment-interactive-box p-4 p-md-5 mx-auto" style="max-width: 680px; background: rgba(10, 17, 40, 0.6); border-radius: 16px; border: 1px solid rgba(255,255,255,0.08);">
+                            
+                            <div id="diag-landing-screen" class="py-4">
+                                <div class="diagnostic-bolt-wrapper mb-4">
+                                    <i class="fa-solid fa-bolt text-orange animate-pulse" style="font-size: 2.5rem; color: #f97316;"></i>
+                                </div>
+                                <h3 class="fw-bold text-white mb-3 h4">Determine Your Mastery</h3>
+                                <p class="text-secondary small mx-auto mb-4 px-3" style="max-width: 460px; line-height: 1.6;">
+                                    Answer the core diagnostic questions to instantly detect if your current track matches Beginner, Intermediate, or Advanced modules.
+                                </p>
+                                <button id="trigger-diagnostic-btn" class="btn start-btn fw-semibold rounded px-5 py-2.5">
+                                    Start Diagnostic
+                                </button>
+                            </div>
+
+                            <div id="diag-quiz-screen" class="d-none text-start">
+                                <div class="progress custom-progress mb-5" style="height: 5px !important; background: rgba(255,255,255,0.05);">
+                                    <div id="diag-timeline-bar" class="progress-bar" style="width: 20%; background: #a855f7;"></div>
+                                </div>
+
+                                <h4 class="text-white fw-semibold lh-base mb-5 text-center" id="diag-prompt-label" style="font-size: 1.25rem;"></h4>
+
+                                <div class="options-container d-flex flex-column gap-3 mb-5" id="diag-choices-box"></div>
+
+                                <div class="text-center mt-4">
+                                    <button onclick="resetDiagnosticEngine()" class="btn text-secondary bg-transparent border-0 small tracking-wide shadow-none" style="font-size: 0.85rem; color: rgba(255,255,255,0.4) !important;">
+                                        ← Back to Start
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="diag-result-screen" class="d-none py-3">
+                                <h4 class="fw-bold text-white mb-2">Assessment Complete</h4>
+                                <p class="text-secondary small mb-4 opacity-75">Our assessment engine has calculated your placement ranking:</p>
+                                
+                                <div class="badge-rank-container py-2 px-4 d-inline-block rounded mb-4" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);">
+                                    <h2 class="fw-bold tracking-widest m-0 px-4" id="placement-tier-text" style="font-size: 2rem;">INTERMEDIATE</h2>
+                                </div>
+
+                                <p class="text-secondary small mx-auto mb-4 px-3" id="placement-desc-text" style="max-width: 520px; line-height: 1.6;"></p>
+
+                                <div class="mt-4 pt-2">
+                                    <button onclick="unlockAndGoToWorkspace()" class="btn start-btn fw-semibold rounded px-4 py-2.5">
+                                        Enter Personalized Workspace
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-workspace-engine" class="d-none w-100 text-center animate-fade-in">
+                <div class="mb-5">
+                    <h2 class="fw-bold fs-2 text-white mb-2">Your Learning Workspace</h2>
+                    <p class="text-secondary small max-width-600 mx-auto opacity-75">
+                        Your adaptive micro-roadmap, tracking data, and next actions.
+                    </p>
+                </div>
+
+                <div class="row g-4 mb-4 justify-content-center">
+                    <div class="col-md-5">
+                        <div class="glass-card p-3 d-flex align-items-center justify-content-center gap-3" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;">
+                            <div class="metric-icon m-purple m-0" style="color: #a855f7; font-size: 1.5rem;"><i class="fa-solid fa-fire"></i></div>
+                            <div class="text-start">
+                                <span class="text-secondary small d-block" style="font-size: 0.75rem;">AURA POINTS (AP)</span>
+                                <h4 class="fw-bold text-white m-0">200 AP</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="glass-card p-3 d-flex align-items-center justify-content-center gap-3" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;">
+                            <div class="metric-icon m-blue m-0" style="color: #3b82f6; font-size: 1.5rem;"><i class="fa-solid fa-ranking-star"></i></div>
+                            <div class="text-start">
+                                <span class="text-secondary small d-block" style="font-size: 0.75rem;">CURRENT PLACEMENT</span>
+                                <h4 class="fw-bold text-purple m-0" id="workspace-tier-badge">INTERMEDIATE</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 justify-content-center text-start">
+                    <div class="col-lg-5">
+                        <div class="glass-card p-4 h-100 position-relative" style="background: rgba(255,255,255,0.03); border: 1px solid #a855f7; border-radius: 16px;">
+                            <h5 class="fw-bold text-white mt-2 mb-3">Your Next Focus Zone</h5>
+                            
+                            <div class="p-3 rounded mb-3" style="background: rgba(139, 92, 246, 0.05); border: 1px dashed rgba(139, 92, 246, 0.2);">
+                                <div class="d-flex align-items-center gap-2 text-purple fw-bold mb-2 small" style="color:#c084fc;">
+                                    <i class="fa-solid fa-flask"></i> <span>Lab: Structural Semantic Grid Layouts</span>
+                                </div>
+                                <p class="text-secondary small m-0 lh-lg">
+                                    Construct standard centered content layouts using purely header, nav, main, and footer components with zero rendering bugs.
+                                </p>
+                            </div>
+                            <button class="btn start-btn w-100 py-2.5 text-center rounded-pill btn-sm">Launch Active Workspace Sandbox</button>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="glass-card p-4 h-100" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;">
+                            <h5 class="fw-bold text-white mb-3">Personalized Skill Roadmap</h5>
+                            <p class="text-secondary small mb-4">Complete topics step-by-step to scale up your profile score parameters.</p>
+                            
+                            <div class="roadmap-steps-list d-flex flex-column gap-3">
+                                <div class="d-flex gap-3 align-items-start style-step-row opacity-50">
+                                    <div class="step-check text-success pt-1"><i class="fa-solid fa-circle-check fs-5"></i></div>
+                                    <div>
+                                        <h6 class="text-white fw-semibold mb-1 small">HTML5-Structural Semantics</h6>
+                                        <p class="text-secondary m-0" style="font-size:0.8rem;">Learn header, nav, main, article, and section block rules.</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-3 align-items-start style-step-row">
+                                    <div class="step-check pt-1" style="color:#a855f7;"><i class="fa-solid fa-circle-dot fs-5"></i></div>
+                                    <div>
+                                        <h6 class="text-white fw-semibold mb-1 small">CSS3 Cascading & Selectors</h6>
+                                        <p class="text-secondary m-0" style="font-size:0.8rem;">Mastering specificity cascades, inheritance, and foundational design rules.</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-3 align-items-start style-step-row">
+                                    <div class="step-check text-secondary pt-1"><i class="fa-regular fa-circle fs-5"></i></div>
+                                    <div>
+                                        <h6 class="text-secondary fw-semibold mb-1 small">Vanilla JavaScript Controls</h6>
+                                        <p class="text-secondary m-0" style="font-size:0.8rem;">Variables, conditional syntax expressions, and dynamic DOM manipulation scripts.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-careermatch-engine" class="d-none w-100 text-center animate-fade-in">
+                <div class="mb-5">
+                    <h2 class="fw-bold fs-2 text-white mb-2">Automated Career Match Engine</h2>
+                    <p class="text-secondary small max-width-600 mx-auto opacity-75">
+                        Syncing your cognitive profile footprints with modern real-world roles.
+                    </p>
+                </div>
+
+                <div class="row g-4 justify-content-center text-start">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="badge bg-dark rounded text-secondary py-1.5 px-2.5">70% Match</span>
+                                    <i class="fa-solid fa-code text-secondary fs-5"></i>
+                                </div>
+                                <h5 class="text-white fw-bold mb-2">Frontend Web Developer</h5>
+                                <p class="text-secondary small lh-lg mb-4">Engineering interactive single-page interfaces, fluid semantic DOM structures, and performance state machines.</p>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span class="badge bg-secondary p-1.5 fw-normal">HTML5</span>
+                                <span class="badge bg-secondary p-1.5 fw-normal">CSS3 Grid</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="badge bg-dark rounded text-secondary py-1.5 px-2.5">50% Match</span>
+                                    <i class="fa-solid fa-bezier-curve text-secondary fs-5"></i>
+                                </div>
+                                <h5 class="text-white fw-bold mb-2">UI/UX Interface Architect</h5>
+                                <p class="text-secondary small lh-lg mb-4">Designing digital product wireframes, responsive prototyping layouts, and modern glassmorphism design systems.</p>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span class="badge bg-secondary p-1.5 fw-normal">Typography</span>
+                                <span class="badge bg-secondary p-1.5 fw-normal">Wireframing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between" style="background: rgba(255,255,255,0.03); border: 1px solid #a855f7; border-radius: 16px;">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="badge bg-purple rounded text-white py-1.5 px-2.5" style="background:#a855f7;">85% Match</span>
+                                    <i class="fa-solid fa-chart-pie fs-5" style="color:#a855f7;"></i>
+                                </div>
+                                <h5 class="text-white fw-bold mb-2">Digital Marketing Specialist</h5>
+                                <p class="text-secondary small lh-lg mb-4">Managing campaign distribution metrics, SEO structure targeting, performance optimization, and data analytics.</p>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span class="badge p-1.5 fw-normal" style="background:rgba(168,85,247,0.2); color:#c084fc;">SEO Tactics</span>
+                                <span class="badge p-1.5 fw-normal" style="background:rgba(168,85,247,0.2); color:#c084fc;">Data Analytics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const diagnosticFlowArray = [
+            {
+                prompt: "Which semantic tag represents the largest structural heading block?",
+                choices: ["<head>", "<h5>", "<h1>"],
+                correctAnswerIdx: 2
+            },
+            {
+                prompt: "What does the abbreviation CSS accurately translate into?",
+                choices: ["Color Style Sheets", "Cascading Style Sheets", "Computed Structural Syntax"],
+                correctAnswerIdx: 1
+            },
+            {
+                prompt: "Which keyword structure defines a modern scoped constant in JavaScript?",
+                choices: ["var", "let", "const"],
+                correctAnswerIdx: 2
+            },
+            {
+                prompt: "What design role does Flexbox provide within responsive development?",
+                choices: ["Encrypted remote cloud database scaling", "Directional layout alignment and component space distribution", "System network security monitoring"],
+                correctAnswerIdx: 1
+            },
+            {
+                prompt: "Which functional identifier targeting character matches ID tags in CSS?",
+                choices: [". (dot character)", "# (hash character)", "& (ampersand operator)"],
+                correctAnswerIdx: 1
+            }
+        ];
+
+        let executionStepPointer = 0;
+        let cumulativeCalculatedScore = 0;
+        let isAssessmentCompleted = false; 
+
+        const panelLandingState = document.getElementById('diag-landing-screen');
+        const panelQuizState = document.getElementById('diag-quiz-screen');
+        const panelResultState = document.getElementById('diag-result-screen');
+        const actionTriggerBtn = document.getElementById('trigger-diagnostic-btn');
+        const timelineProgressFill = document.getElementById('diag-timeline-bar');
+        const containerPromptText = document.getElementById('diag-prompt-label');
+        const containerChoicesBox = document.getElementById('diag-choices-box');
+        const labelPlacementTier = document.getElementById('placement-tier-text');
+        const labelPlacementDesc = document.getElementById('placement-desc-text');
+
+        // Layout View Tracking Selectors
+        const sectAssessment = document.getElementById('section-assessment-engine');
+        const sectWorkspace = document.getElementById('section-workspace-engine');
+        const sectCareerMatch = document.getElementById('section-careermatch-engine');
+        
+        const navAssessment = document.getElementById('nav-assessment-tab');
+        const navWorkspace = document.getElementById('nav-workspace-tab');
+        const navCareerMatch = document.getElementById('nav-careermatch-tab');
+
+        actionTriggerBtn.addEventListener('click', initializeDiagnosticProcessing);
+
+        function initializeDiagnosticProcessing() {
+            panelLandingState.classList.add('d-none');
+            panelQuizState.classList.remove('d-none');
+            executionStepPointer = 0;
+            cumulativeCalculatedScore = 0;
+            renderQuizStepMetrics();
+        }
+
+        function renderQuizStepMetrics() {
+            containerChoicesBox.innerHTML = '';
+            const activeStepPayload = diagnosticFlowArray[executionStepPointer];
+            containerPromptText.textContent = activeStepPayload.prompt;
+            
+            const compositePercent = ((executionStepPointer + 1) / diagnosticFlowArray.length) * 100;
+            timelineProgressFill.style.width = `${compositePercent}%`;
+
+            activeStepPayload.choices.forEach((choiceString, index) => {
+                const choiceOptionCard = document.createElement('button');
+                choiceOptionCard.className = 'btn quiz-option-btn rounded-3 mb-2';
+                choiceOptionCard.textContent = choiceString;
+                
+                choiceOptionCard.addEventListener('click', () => assessInputAnswerIndex(index));
+                containerChoicesBox.appendChild(choiceOptionCard);
+            });
+        }
+
+        function assessInputAnswerIndex(selectedIdx) {
+            const runtimeStepTarget = diagnosticFlowArray[executionStepPointer];
+            if (selectedIdx === runtimeStepTarget.correctAnswerIdx) {
+                cumulativeCalculatedScore++;
+            }
+            executionStepPointer++;
+            
+            if (executionStepPointer < diagnosticFlowArray.length) {
+                renderQuizStepMetrics();
+            } else {
+                finalizeEvaluationScoreMatrix();
+            }
+        }
+
+        function finalizeEvaluationScoreMatrix() {
+            panelQuizState.classList.add('d-none');
+            panelResultState.classList.remove('d-none');
+
+            let designatedTierText = "";
+            let designatedDescriptionPayload = "";
+            let designatedColorValue = "";
+
+            if (cumulativeCalculatedScore <= 2) {
+                designatedTierText = "BEGINNER";
+                designatedDescriptionPayload = "Welcome aboard! Your curriculum will focus heavily on absolute structural semantics, core page layout modeling, and introductory script controls.";
+                designatedColorValue = "#ff3366";
+            } else if (cumulativeCalculatedScore <= 4) {
+                designatedTierText = "INTERMEDIATE";
+                designatedDescriptionPayload = "Excellent baseline placement match verified. Your track parameters bypass elementary structures to target modern operational layout frameworks, responsive grid architectures, and state mutation management models.";
+                designatedColorValue = "#a855f7";
+            } else {
+                designatedTierText = "ADVANCED";
+                designatedDescriptionPayload = "Master-level performance verification established. Your pipeline routing skip-tracks directly into advanced computational microservices configurations, distributed dynamic data mapping, and script optimization parameters.";
+                designatedColorValue = "#10b981";
+            }
+
+            labelPlacementTier.innerText = designatedTierText;
+            labelPlacementTier.style.color = designatedColorValue;
+            labelPlacementDesc.innerText = designatedDescriptionPayload;
+            
+            // Set Workspace Tier Value dynamically
+            document.getElementById('workspace-tier-badge').innerText = designatedTierText;
+            document.getElementById('workspace-tier-badge').style.color = designatedColorValue;
+            
+            isAssessmentCompleted = true; 
+        }
+
+        function resetDiagnosticEngine() {
+            panelQuizState.classList.add('d-none');
+            panelLandingState.classList.remove('d-none');
+            executionStepPointer = 0;
+            cumulativeCalculatedScore = 0;
+        }
+
+        // UNLOCK TABS ROUTER CALL
+        function unlockAndGoToWorkspace() {
+            // Remove disabled styling configurations from tabs
+            navWorkspace.classList.remove('disabled-nav');
+            navCareerMatch.classList.remove('disabled-nav');
+            
+            // Route to Workspace Panel directly
+            switchDashboardView('workspace');
+        }
+
+        // COMPONENT SWITCH CONTROLLER MODULE
+        function switchDashboardView(targetPanelKey) {
+            if (!isAssessmentCompleted && targetPanelKey !== 'assessment') return;
+
+            // Hide all views
+            sectAssessment.classList.add('d-none');
+            sectWorkspace.classList.add('d-none');
+            sectCareerMatch.classList.add('d-none');
+
+            // Deactivate all nav links
+            navAssessment.classList.remove('active');
+            navWorkspace.classList.remove('active');
+            navCareerMatch.classList.remove('active');
+
+            // Toggle selected target
+            if (targetPanelKey === 'assessment') {
+                sectAssessment.classList.remove('d-none');
+                navAssessment.classList.add('active');
+            } else if (targetPanelKey === 'workspace') {
+                sectWorkspace.classList.remove('d-none');
+                navWorkspace.classList.add('active');
+            } else if (targetPanelKey === 'careermatch') {
+                sectCareerMatch.classList.remove('d-none');
+                navCareerMatch.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

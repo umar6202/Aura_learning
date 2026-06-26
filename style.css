@@ -1,0 +1,820 @@
+/* ==========================================================================
+   Global Reset & Styling Context Variables
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #020617;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   Navigation Bar Custom Module Core Styles
+   ========================================================================== */
+.custom-navbar {
+    background: linear-gradient(
+        90deg,
+        #020617,
+        #061347,
+        #020617
+    );
+    min-height: 95px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    z-index: 1000;
+}
+
+.logo-img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+.brand-text {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: white;
+    margin-left: 12px;
+    line-height: 1;
+}
+
+.ai-text {
+    background: linear-gradient(
+        135deg,
+        #9b5cff,
+        #5ea3ff
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.navbar-nav {
+    gap: 18px;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 600;
+    font-size: 17px;
+    white-space: nowrap;
+    transition: color 0.2s ease-in-out;
+}
+
+.nav-link:hover {
+    color: #ffffff !important;
+}
+
+.nav-link.active {
+    color: #ffffff !important;
+    position: relative;
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 100%;
+    height: 3px;
+    border-radius: 20px;
+    background: #a855f7;
+}
+
+/* Custom Interactive Application Buttons */
+.login-btn {
+    color: white !important; 
+    border: 1px solid #8b5cf6;
+    padding: 12px 30px;
+    border-radius: 15px;
+    transition: all 0.2s ease-in-out;
+}
+
+.login-btn:hover {
+    color: white !important;
+    background-color: rgba(139, 92, 246, 0.15) !important; 
+    border-color: #8b5cf6 !important;
+}
+
+.start-btn {
+    color: white !important;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 15px;
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #60a5fa
+    );
+    transition: opacity 0.2s ease-in-out;
+}
+
+.start-btn:hover {
+    color: white !important;
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   Hero Section Base System Parameters
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    background: #020617; 
+    overflow: hidden;
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+
+/* Background Atmospheric Radial Light Fields */
+.bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    z-index: 1;
+    opacity: 0.35;
+}
+.glow-1 {
+    width: 450px;
+    height: 450px;
+    background: #8b5cf6;
+    top: 10%;
+    right: -100px;
+}
+.glow-2 {
+    width: 350px;
+    height: 350px;
+    background: #3b82f6;
+    bottom: 50px;
+    left: -50px;
+}
+
+/* Text Element Layout Utilities */
+.hero-badge {
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.text-purple { color: #a855f7; }
+.text-blue { color: #3b82f6; }
+.sm-text { font-size: 0.8rem; }
+.text-emerald { color: #10b981; }
+
+.hero-title {
+    font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+.gradient-text {
+    background: linear-gradient(135deg, #a855f7, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero-desc {
+    font-size: 1.15rem;
+    max-width: 480px;
+    line-height: 1.6;
+}
+
+/* CTA Interface Buttons */
+.hero-primary-btn {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white !important;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: 30px;
+    border: none;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hero-primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+}
+.hero-video-btn {
+    color: white !important;
+    font-weight: 600;
+    background: transparent;
+    border: none;
+    text-decoration: none;
+}
+.video-icon-wrapper {
+    width: 46px;
+    height: 46px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   Graphic Core Frame Layout & Glassmorphic Overlays
+   ========================================================================== */
+.hero-graphic-container {
+    width: 100%;
+    max-width: 500px;
+    height: 550px;
+}
+
+.hero-image-wrapper {
+    width: 360px;
+    height: 480px;
+    margin: 0 auto;
+    border-radius: 32px;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.25), transparent);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.main-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Common High-Fidelity Glassmorphism Parameters */
+.glass-card {
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    z-index: 5;
+}
+
+/* Placement Coordinates for Dashboard Assets */
+.ai-recommend-card {
+    width: 210px;
+    top: 60px;
+    left: -30px;
+}
+.card-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+.ai-avatar-icon {
+    width: 40px;
+    height: 40px;
+    background: #2563eb;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.floating-trackers-stack {
+    top: 80px;
+    right: -40px;
+    z-index: 6;
+    width: 160px;
+}
+.tracker-item {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 10px 14px;
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+}
+.tracker-circle {
+    width: 34px;
+    height: 34px;
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.skills-status-card {
+    width: 270px;
+    bottom: 0px; 
+    right: -20px;
+    z-index: 7;
+}
+
+.custom-progress {
+    height: 6px !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 10px;
+}
+.bg-blue { background-color: #3b82f6; }
+.bg-purple-glow { background-color: #a855f7; }
+
+/* ==========================================================================
+   Metrics Global Platform Ribbon Module
+   ========================================================================== */
+.metrics-panel {
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 24px;
+    padding: 30px 20px;
+}
+.metric-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+.m-purple { background: rgba(168, 85, 247, 0.12); color: #a855f7; }
+.m-blue { background: rgba(59, 130, 246, 0.12); color: #3b82f6; }
+.metric-divider { width: 1px; height: 45px; background: rgba(255, 255, 255, 0.1); }
+
+/* ==========================================================================
+   Responsive Viewport Adaptations (Media Breakpoints)
+   ========================================================================== */
+@media (max-width: 991.98px) {
+    .hero-graphic-container { 
+        margin-top: 40px; 
+        height: auto; 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+    }
+    .hero-image-wrapper { 
+        width: 100%; 
+        max-width: 340px; 
+    }
+    .ai-recommend-card, .floating-trackers-stack, .skills-status-card { 
+        position: relative !important; 
+        top: auto !important; 
+        left: auto !important; 
+        right: auto !important; 
+        bottom: auto !important; 
+        margin-top: 20px; 
+        width: 100%; 
+        max-width: 340px; 
+    }
+    .floating-trackers-stack { 
+        display: flex; 
+        gap: 15px; 
+        width: 100%; 
+        max-width: 340px; 
+    }
+    .floating-trackers-stack .tracker-item { 
+        flex: 1; 
+        margin-bottom: 0 !important; 
+    }
+}
+/* feature */
+/* Unique Feature Directory Custom Transitions */
+.feature-directory-card {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    background: rgba(15, 23, 42, 0.4) !important;
+}
+.feature-directory-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(139, 92, 246, 0.35) !important;
+    box-shadow: 0 15px 30px rgba(139, 92, 246, 0.12) !important;
+}
+.default-cursor {
+    cursor: default !important;
+    opacity: 0.35 !important;
+}
+/* Ai-assisment */
+/* ==========================================================================
+   Dashboard Navigation and Grid Layout Extensions
+   ========================================================================== */
+.disabled-nav {
+    opacity: 0.35;
+    cursor: not-allowed !important;
+    pointer-events: none;
+}
+
+.animate-fade-in {
+    animation: fadeInFrame 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fadeInFrame {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bg-secondary-dark {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.border-purple {
+    border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+.bg-glow-card {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.8), rgba(139, 92, 246, 0.05)) !important;
+    box-shadow: 0 20px 40px rgba(139, 92, 246, 0.08) !important;
+}
+
+/* Metadata pills and tags descriptors */
+.tag-pill {
+    font-size: 0.75rem;
+    padding: 6px 14px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+}
+
+.tag-pill.active-tag {
+    background: rgba(139, 92, 246, 0.1);
+    border-color: rgba(139, 92, 246, 0.3);
+    color: #c084fc;
+}
+
+.roadmap-steps-list .step-check {
+    width: 24px;
+}
+
+.style-badge {
+    transform: translateY(-50%);
+}
+/* roadmap */
+/* ==========================================================================
+   Engineering Module Roadmap - Visual Core Theme Extensions
+   ========================================================================== */
+:root {
+    --purple-primary: #a855f7;
+    --purple-light: #c084fc;
+    --text-muted-dark: #64748b;
+}
+
+.text-purple-light { color: var(--purple-light); }
+.text-purple { color: var(--purple-primary); }
+
+.glass-badge {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    letter-spacing: 0.5px;
+}
+
+.sticky-top-offset {
+    position: sticky;
+    top: 100px;
+    z-index: 10;
+}
+
+.bg-purple-gradient {
+    background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
+}
+
+/* Vertical Node Timeline Layout Tracker Track Line */
+.timeline-container {
+    position: relative;
+    padding-left: 36px;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, #22c55e 0%, #a855f7 30%, rgba(255,255,255,0.06) 60%);
+}
+
+/* Individual Flow Timeline Milestone Block Elements Setup */
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Interactive Bullet Vector Badge Shells */
+.timeline-badge {
+    position: absolute;
+    left: -36px;
+    top: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+/* Inner Description Content Containers Details Box */
+.timeline-content {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 1.25rem;
+    border-radius: 16px;
+    transition: all 0.25s ease;
+}
+
+.timeline-item:hover .timeline-content {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.08);
+    transform: translateX(4px);
+}
+
+/* State Variant 1: Completed Verification Pipeline State Nodes */
+.timeline-item.completed .timeline-badge {
+    background: #22c55e;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.3);
+}
+
+/* State Variant 2: Active Core Target Node Tracking Framework */
+.timeline-item.active .timeline-badge {
+    background: #a855f7;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+}
+
+.timeline-item.active .timeline-content {
+    background: rgba(168, 85, 247, 0.03);
+    border-color: rgba(168, 85, 247, 0.2);
+}
+
+/* State Variant 3: Locked Core Elements Tracker */
+.timeline-item.locked {
+    cursor: not-allowed;
+}
+.timeline-item.locked .timeline-badge {
+    background: #1e293b;
+    border: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-muted-dark);
+}
+
+/* Pulsing Flow Visual Ring Engine Ring Indicator for Interactive Navigation Focus */
+.pulse-ring {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border: 2px solid #a855f7;
+    border-radius: 50%;
+    animation: timeline-pulse 1.8s infinite ease-out;
+    opacity: 0;
+    z-index: -1;
+}
+
+@keyframes timeline-pulse {
+    0% { transform: scale(0.5); opacity: 0.7; }
+    100% { transform: scale(1.4); opacity: 0; }
+}
+
+.disabled-cursor { cursor: not-allowed; }
+.node-heading { transition: color 0.2s ease; }
+.timeline-item:hover .node-heading { color: var(--purple-light) !important; }
+.timeline-item.locked:hover .node-heading { color: var(--text-muted-dark) !important; }
+/* CHATBOT */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#020617;
+color:#fff;
+min-height:100vh;
+}
+
+.custom-navbar{
+background:#020617;
+border-bottom:1px solid rgba(255,255,255,.08);
+padding:15px 0;
+}
+
+.navbar-brand{
+color:#fff !important;
+font-weight:700;
+}
+
+.ai-text{
+color:#8b5cf6;
+}
+
+.back-btn{
+background:#2563eb;
+color:#fff;
+border:none;
+padding:10px 20px;
+border-radius:10px;
+}
+
+.hero-section{
+text-align:center;
+padding:30px 0;
+}
+
+.robot-icon{
+width:90px;
+height:90px;
+margin:auto;
+border-radius:20px;
+background:linear-gradient(135deg,#7c3aed,#2563eb);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:38px;
+}
+
+.hero-section h1{
+margin-top:20px;
+font-weight:700;
+}
+
+.hero-section p{
+color:#94a3b8;
+}
+
+.chat-container{
+max-width:1000px;
+margin:0 auto 40px;
+background:#07102c;
+border-radius:25px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.08);
+
+```
+display:flex;
+flex-direction:column;
+
+height:75vh;
+min-height:650px;
+```
+
+}
+
+.chat-header{
+background:linear-gradient(135deg,#3b82f6,#2563eb);
+padding:20px 25px;
+flex-shrink:0;
+}
+
+.left{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.avatar{
+width:60px;
+height:60px;
+border-radius:50%;
+background:white;
+color:#2563eb;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+}
+
+.left h5{
+margin:0;
+font-size:24px;
+font-weight:600;
+}
+
+.left small{
+font-size:16px;
+}
+
+.chat-body{
+flex:1;
+overflow-y:auto;
+padding:25px;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.bot-message{
+background:#162554;
+color:white;
+padding:18px 20px;
+border-radius:18px;
+max-width:75%;
+font-size:17px;
+line-height:1.6;
+}
+
+.user-message{
+background:#2563eb;
+color:white;
+padding:18px 20px;
+border-radius:18px;
+max-width:75%;
+margin-left:auto;
+font-size:17px;
+}
+
+.typing{
+background:#162554;
+padding:15px 20px;
+border-radius:18px;
+width:fit-content;
+}
+
+.chat-footer{
+flex-shrink:0;
+display:flex;
+align-items:center;
+gap:12px;
+
+```
+padding:20px;
+background:#07102c;
+
+border-top:1px solid rgba(255,255,255,.08);
+```
+
+}
+
+.chat-footer input{
+flex:1;
+
+```
+height:60px;
+
+border:none;
+outline:none;
+
+padding:0 20px;
+
+border-radius:15px;
+
+font-size:17px;
+
+background:#ffffff;
+color:#111827;
+```
+
+}
+
+.chat-footer button{
+width:60px;
+height:60px;
+
+```
+border:none;
+border-radius:15px;
+
+background:#2563eb;
+color:white;
+
+font-size:22px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+cursor:pointer;
+```
+
+}
+
+.chat-footer button:hover
+
+@media(max-width:768px){
+
+```
+.chat-container{
+    height:85vh;
+    min-height:auto;
+}
+
+.bot-message,
+.user-message{
+    max-width:90%;
+}
+
+.chat-footer input{
+    height:55px;
+}
+
+.chat-footer button{
+    width:55px;
+    height:55px;
+}
+```
+
+}

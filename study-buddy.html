@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Study Buddy - CareerGuide AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+     <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="logo.png" alt="Logo" class="logo-img">
+                <span class="brand-text">
+                    CareerGuide <span class="ai-text">AI</span>
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Career Paths</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Resume Analyzer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                </ul>
+
+                <div class="d-flex gap-3">
+                    <a href="#" class="btn login-btn">Login</a>
+                    <a href="#" class="btn start-btn">Get Started</a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+    <!-- Hero -->
+
+    <section class="hero-section">
+
+        <div class="container text-center">
+
+            <div class="robot-icon">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+
+            <h1>
+                AI Study Buddy
+            </h1>
+
+            <p>
+                Ask coding questions, career guidance, HTML, CSS,
+                JavaScript, PHP and more.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Chatbot -->
+
+    <div class="container">
+
+        <div class="chat-container">
+
+            <div class="chat-header">
+
+                <div class="left">
+
+                    <div class="avatar">
+                        🤖
+                    </div>
+
+                    <div>
+                        <h5>AI Study Buddy</h5>
+                        <small>Online</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="chat-body" id="chatBody">
+
+                <div class="bot-message">
+                    👋 Hello! I am your AI Study Buddy.
+                    <br><br>
+                    Ask me anything.
+                </div>
+
+            </div>
+
+            <div class="chat-footer">
+
+                <input type="text"
+                    id="userInput"
+                    placeholder="Ask your question...">
+
+                <button id="sendBtn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="study-buddy.js"></script>
+
+</body>
+<script>
+    const sendBtn = document.getElementById("sendBtn");
+const userInput = document.getElementById("userInput");
+const chatBody = document.getElementById("chatBody");
+
+sendBtn.addEventListener("click", sendMessage);
+
+userInput.addEventListener("keypress", function(e){
+
+    if(e.key === "Enter"){
+        sendMessage();
+    }
+
+});
+
+function sendMessage(){
+
+    let message = userInput.value.trim();
+
+    if(message === "") return;
+
+    chatBody.innerHTML += `
+        <div class="user-message">
+            ${message}
+        </div>
+    `;
+
+    userInput.value = "";
+
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    let typing = document.createElement("div");
+
+    typing.className = "typing";
+
+    typing.innerHTML = "Typing...";
+
+    chatBody.appendChild(typing);
+
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    setTimeout(() => {
+
+        typing.remove();
+
+        let reply = getBotReply(message);
+
+        chatBody.innerHTML += `
+            <div class="bot-message">
+                ${reply}
+            </div>
+        `;
+
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+    },1000);
+
+}
+
+function getBotReply(msg){
+
+    msg = msg.toLowerCase();
+
+    if(msg.includes("html")){
+        return "HTML creates the structure of a website.";
+    }
+
+    if(msg.includes("css")){
+        return "CSS is used for styling and responsive design.";
+    }
+
+    if(msg.includes("javascript")){
+        return "JavaScript adds interactivity to websites.";
+    }
+
+    if(msg.includes("php")){
+        return "PHP is a backend programming language.";
+    }
+
+    if(msg.includes("career")){
+        return "Popular careers include Web Developer, UI/UX Designer, AI Engineer and Digital Marketer.";
+    }
+
+    if(msg.includes("hello") || msg.includes("hi")){
+        return "Hello 👋 How can I help you today?";
+    }
+
+    return "I am a demo Study Buddy. Connect OpenAI or Gemini API for real AI responses.";
+}
+</script>
+
+</html>

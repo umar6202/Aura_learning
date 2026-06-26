@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - CareerGuide AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Embedded Core Patches for Direct Protection against External Overrides -->
+    <style>
+        .glass-card {
+            background: rgba(13, 18, 41, 0.7) !important;
+            border: 1px solid rgba(99, 102, 241, 0.15) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            border-radius: 24px !important;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease !important;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.35) !important;
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.1) !important;
+        }
+
+        .metric-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 20px;
+        }
+
+        .m-purple {
+            background: rgba(167, 139, 250, 0.1);
+            color: #a78bfa;
+        }
+
+        .m-blue {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+
+        .hero-primary-btn {
+            background: #ffffff !important;
+            color: #020617 !important;
+            border: none !important;
+            font-weight: 500;
+            transition: opacity 0.2s ease !important;
+            text-decoration: none;
+        }
+
+        .hero-primary-btn:hover {
+            opacity: 0.9 !important;
+            color: #020617 !important;
+        }
+        
+        .default-cursor {
+            cursor: not-allowed !important;
+        }
+    </style>
+</head>
+
+<body style="background: #020617; color: #ffffff;">
+
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="logo.png" alt="Logo" class="logo-img">
+                <span class="brand-text">
+                    CareerGuide <span class="ai-text">AI</span>
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="features.html">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Career Paths</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Resume Analyzer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                </ul>
+                <div class="d-flex gap-3">
+                    <a href="#" class="btn login-btn">Login</a>
+                    <a href="#" class="btn start-btn">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5 position-relative overflow-hidden" style="min-height: 100vh;">
+        <div class="bg-glow glow-1" style="top: -10%; right: 5%;"></div>
+        <div class="bg-glow glow-2" style="bottom: 10%; left: -10%;"></div>
+
+        <div class="container position-relative z-3 pt-5">
+            <div class="row justify-content-center text-center mb-5">
+                <div class="col-lg-8">
+                    <div class="hero-badge mb-3 d-inline-flex align-items-center gap-2 mx-auto">
+                        <i class="fa-solid fa-cubes text-purple"></i>
+                        <span>Platform Ecosystem</span>
+                    </div>
+                    <h1 class="fw-bold fs-1 display-5 mb-3">Our Unique <span class="gradient-text">Core Features</span></h1>
+                    <p class="text-secondary max-width-600 mx-auto">
+                        Explore the cutting-edge AI utilities engineered to calibrate, guide, and optimize your
+                        engineering and creative tech career paths.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Primary Feature Catalog Core Dynamic Layout Matrix Group -->
+            <div class="row g-4 mt-2 justify-content-center">
+
+                <!-- Card 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card feature-directory-card h-100 p-4 text-start d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="metric-icon m-purple mb-4"><i class="fa-solid fa-brain"></i></div>
+                            <h4 class="fw-bold text-white mb-2">AI Skill Assessment</h4>
+                            <p class="text-secondary small mb-4">
+                                Leverages dynamic, tailored questions to evaluate core metrics and accurately identify your precise cognitive skill baseline: <strong>Beginner</strong>, <strong>Intermediate</strong>, or <strong>Advanced</strong>.
+                            </p>
+                        </div>
+                        <a href="ai-assessment.html" class="btn hero-primary-btn w-100 py-2.5 d-flex align-items-center justify-content-center gap-2 rounded-pill shadow-sm">
+                            Launch Assessment <i class="fa-solid fa-chevron-right small"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card feature-directory-card h-100 p-4 text-start d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="metric-icon m-blue mb-4"><i class="fa-solid fa-route"></i></div>
+                            <h4 class="fw-bold text-white mb-2">Personalized Roadmap</h4>
+                            <p class="text-secondary small mb-4">
+                                Generates a completely customized and unique, phase-by-phase learning curriculum for
+                                every individual student based entirely on their initial diagnostic performance scores.
+                            </p>
+                        </div>
+                        <a href="roadmap.html" class="btn hero-primary-btn w-100 py-2.5 d-flex align-items-center justify-content-center gap-2 rounded-pill shadow-sm">
+                            Launch Roadmap <i class="fa-solid fa-chevron-right small"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card feature-directory-card h-100 p-4 text-start d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="metric-icon m-purple mb-4"><i class="fa-solid fa-robot"></i></div>
+                            <h4 class="fw-bold text-white mb-2">AI Study Buddy Chatbot</h4>
+                            <p class="text-secondary small mb-4">
+                                Stuck on complex code architectural logic or unexpected runtime errors? Interact in
+                                real-time to troubleshoot development obstacles and receive tailored code explanations
+                                instantly.
+                            </p>
+                        </div>
+                        <a href="study-buddy.html" class="btn hero-primary-btn w-100 py-2.5 d-flex align-items-center justify-content-center gap-2 rounded-pill shadow-sm">
+                            Launch AI Study Buddy <i class="fa-solid fa-chevron-right small"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card feature-directory-card h-100 p-4 text-start d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="metric-icon m-blue mb-4"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                            <h4 class="fw-bold text-white mb-2">Smart Quiz Generator</h4>
+                            <p class="text-secondary small mb-4">
+                                Streamlined content configuration management: Admins simply provide a core topic name,
+                                and the intelligent generation system instantly builds a fully automated adaptive test
+                                layout.
+                            </p>
+                        </div>
+                       <a href="smart-quiz.html" class="btn hero-primary-btn w-100 py-2.5 d-flex align-items-center justify-content-center gap-2 rounded-pill shadow-sm">
+                            Launch Smart Quiz Generator <i class="fa-solid fa-chevron-right small"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card feature-directory-card h-100 p-4 text-start d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="metric-icon m-purple mb-4"><i class="fa-solid fa-circle-nodes"></i></div>
+                            <h4 class="fw-bold text-white mb-2">Progress Aura Score</h4>
+                            <p class="text-secondary small mb-4">
+                                Displays student productivity, achieved milestones, and activity metrics through a
+                                real-time gamified aura engine, rendering dynamic vector trends across
+                                <strong>Focus</strong>, <strong>Skill</strong>, and <strong>Consistency</strong> fields.
+                            </p>
+                        </div>
+                        <a href="assessment.html" class="btn hero-primary-btn w-100 py-2.5 d-flex align-items-center justify-content-center gap-2 rounded-pill shadow-sm">
+                            Launch Progress Aura Score <i class="fa-solid fa-chevron-right small"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 6 (Crucial Closed Tag Fix) -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card feature-directory-card h-100 p-4 text-start d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="metric-icon m-blue mb-4"><i class="fa-solid fa-bullseye"></i></div>
+                            <h4 class="fw-bold text-white mb-2">Career Match System</h4>
+                            <p class="text-secondary small mb-4">
+                                Utilizes a cross-matching matrix system to map evaluation data against industry
+                                standards, pinpointing exact target roles such as <strong>Web Developer</strong>,
+                                <strong>UI/UX Designer</strong>, or <strong>Digital Marketer</strong>.
+                            </p>
+                        </div>
+                        <a href="match-matrix.html" class="btn hero-primary-btn w-100 py-2.5 d-flex align-items-center justify-content-center gap-2 rounded-pill shadow-sm">
+                            Launch Career Match System <i class="fa-solid fa-chevron-right small"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Centered Layout Base Row for Odd Element Block -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card feature-directory-card h-100 p-4 text-start d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="metric-icon m-purple mb-4"><i class="fa-solid fa-id-card-clip"></i></div>
+                            <h4 class="fw-bold text-white mb-2">Certificate & Portfolio</h4>
+                            <p class="text-secondary small mb-4">
+                                Provides an end-to-end credential system that automatically issues secure cryptographic
+                                graduation certificates and launches a live, dynamic mini-portfolio site upon roadmap
+                                completion.
+                            </p>
+                        </div>
+                        <button class="btn login-btn w-100 py-2.5 rounded-pill default-cursor" disabled>Coming Soon</button>
+                    </div>
+                </div>
+
+            </div> 
+        </div>
+    </section>
+
+    <!-- login -->
+     <script>
+        window.addEventListener('DOMContentLoaded', () => {
+    const rawSession = localStorage.getItem('careerguide_user_session');
+    if (rawSession) {
+        const sessionData = JSON.parse(rawSession);
+        
+        // Find the auth button wrapper element in your custom navbar layout
+        // Replaces "Login" & "Get Started" links with an active session indicator element
+        const authActionContainer = document.querySelector('.navbar .d-flex.gap-3');
+        if (authActionContainer) {
+            authActionContainer.innerHTML = `
+                <div class="d-flex align-items-center gap-2 bg-dark border border-secondary border-opacity-25 px-3 py-1.5 rounded-pill">
+                    <i class="fa-solid fa-circle-user text-purple"></i>
+                    <span class="small text-white fw-medium">${sessionData.accountUserTitle}</span>
+                    <a href="#" onclick="handleLogout()" class="text-danger small ms-2 text-decoration-none" title="Log Out Session"><i class="fa-solid fa-power-off"></i></a>
+                </div>
+            `;
+        }
+    }
+});
+
+function handleLogout() {
+    localStorage.removeItem('careerguide_user_session');
+    window.location.reload();
+}
+     </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

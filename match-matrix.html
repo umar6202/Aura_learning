@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Cross-Matching Matrix - CareerGuide AI</title>
+
+    <!-- Global CSS Framework Dependencies -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --bg-dark: #020617;
+            --card-bg: rgba(7, 12, 31, 0.6);
+            --border-glow: rgba(99, 102, 241, 0.15);
+            --gradient-text: linear-gradient(135deg, #a78bfa 0%, #3b82f6 100%);
+            --text-purple: #a78bfa;
+            --emerald: #10b981;
+            --ruby: #ef4444;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .gradient-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* Glassmorphic Layout Components */
+        .feature-showcase-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        /* Interactive Sandbox Range Controls */
+        .sandbox-control-panel {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .custom-range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+
+        .custom-range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            box-shadow: 0 0 10px #3b82f6;
+            transition: transform 0.1s ease;
+        }
+
+        .custom-range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* Interactive Tech-Tree Framework Nodes */
+        .tree-node-wrapper {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .tree-node-item {
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tree-node-item::before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 24px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid var(--bg-dark);
+            transition: all 0.3s ease;
+        }
+
+        /* Interactive Tree State Variables Updates */
+        .tree-node-item.state-unlocked {
+            border-color: rgba(167, 139, 250, 0.4);
+            background: rgba(167, 139, 250, 0.05);
+            box-shadow: 0 0 15px rgba(167, 139, 250, 0.1);
+        }
+
+        .tree-node-item.state-unlocked::before {
+            background: #a78bfa;
+            box-shadow: 0 0 10px #a78bfa;
+        }
+
+        .tree-node-item.state-locked {
+            opacity: 0.5;
+        }
+
+        /* Vector Radar Layout Configs */
+        .vector-trend-svg { overflow: visible; }
+        .aura-polygon-base { fill: rgba(99, 102, 241, 0.04); stroke: rgba(255, 255, 255, 0.08); stroke-width: 1; }
+        .aura-polygon-live { fill: url(#matrixGradientFill); stroke: #3b82f6; stroke-width: 2; stroke-linejoin: round; }
+
+        /* Role Specification Cards Grid Layout */
+        .role-spec-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            transition: all 0.3s ease;
+        }
+        .role-spec-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.25);
+            background: rgba(99, 102, 241, 0.02);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Integrated Navigation Bar Base Structure -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="logo.png" alt="Logo" class="logo-img">
+                <span class="brand-text">
+                    CareerGuide <span class="ai-text">AI</span>
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="assessment.html">AI Assessment</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aura.html">Workspace</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">Cross Matrix</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                </ul>
+
+                <div class="d-flex gap-3">
+                    <a href="#" class="btn login-btn">Login</a>
+                    <a href="#" class="btn start-btn">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Presentation Layout -->
+    <div class="container pt-5 pb-5">
+        
+        <!-- Section 1: Top Hero Identity Row Header -->
+        <div class="row mb-5 align-items-center">
+            <div class="col-lg-7 text-center text-lg-start">
+                <div class="hero-badge mb-3 d-inline-flex align-items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-purple"></i>
+                    <span>Cross-Matching Core Grid</span>
+                </div>
+                <h1 class="fw-bold display-5 text-white mb-3">Industry Alignment <span class="gradient-text">Simulator</span></h1>
+                <p class="text-secondary mb-0">
+                    Cross-match your real-time behavioral vectors against target profiles. Tweak the sandbox engine parameters to map out alternative qualification parameters.
+                </p>
+            </div>
+            <div class="col-lg-5 text-center text-lg-end mt-4 mt-lg-0">
+                <div class="d-inline-block bg-dark border border-secondary border-opacity-10 p-3 rounded-4 text-start">
+                    <span class="text-secondary small d-block">Overall Matrix Target Compatibility</span>
+                    <h2 class="fw-bold text-white mb-0" id="globalMatchRatio">0% Match</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Interactive Real-Time Sandbox Matrix -->
+        <div class="row g-4 mb-5">
+            
+            <!-- Left Grid Pane: Simulation Parameters Sliders Panel -->
+            <div class="col-lg-5">
+                <div class="feature-showcase-card p-4 h-100">
+                    <h4 class="fw-bold text-white mb-3"><i class="fa-solid fa-sliders me-2 text-primary"></i>Vector Sandbox</h4>
+                    <p class="text-secondary small mb-4">Simulate variable capability fluctuations to see role match transitions update live across the network parameters.</p>
+                    
+                    <div class="d-flex flex-column gap-4">
+                        <div class="sandbox-control-panel">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="small text-white-50">Focus Index</span>
+                                <strong class="text-primary" id="lblFocus">50%</strong>
+                            </div>
+                            <input type="range" class="custom-range-slider" id="sliderFocus" min="10" max="100" value="50">
+                        </div>
+
+                        <div class="sandbox-control-panel">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="small text-white-50">Skill Index</span>
+                                <strong style="color: var(--text-purple);" id="lblSkill">50%</strong>
+                            </div>
+                            <input type="range" class="custom-range-slider" id="sliderSkill" min="10" max="100" value="50" style="box-shadow: 0 0 10px rgba(167,139,250,0.2);">
+                        </div>
+
+                        <div class="sandbox-control-panel">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="small text-white-50">Consistency Index</span>
+                                <strong class="text-success" id="lblConsistency">50%</strong>
+                            </div>
+                            <input type="range" class="custom-range-slider" id="sliderConsistency" min="10" max="100" value="50">
+                        </div>
+                    </div>
+
+                    <!-- Embedded Real-time Vector Miniature Graph Node Map -->
+                    <div class="text-center mt-4 pt-3 border-top border-secondary border-opacity-10">
+                        <svg viewBox="0 0 220 180" class="vector-trend-svg" width="100%" style="max-width: 180px;">
+                            <defs>
+                                <linearGradient id="matrixGradientFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="rgba(59, 130, 246, 0.4)" />
+                                    <stop offset="100%" stop-color="rgba(167, 139, 250, 0.1)" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="110" cy="90" r="75" class="aura-polygon-base" />
+                            <circle cx="110" cy="90" r="45" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+                            <line x1="110" y1="90" x2="110" y2="15" stroke="rgba(255,255,255,0.1)" stroke-dasharray="2,2" />
+                            <line x1="110" y1="90" x2="175" y2="128" stroke="rgba(255,255,255,0.1)" stroke-dasharray="2,2" />
+                            <line x1="110" y1="90" x2="45" y2="128" stroke="rgba(255,255,255,0.1)" stroke-dasharray="2,2" />
+                            <polygon id="sandboxPolygon" points="" class="aura-polygon-live" />
+                        </svg>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right Grid Pane: Career Node Unlock Progression System -->
+            <div class="col-lg-7">
+                <div class="feature-showcase-card p-4 h-100">
+                    <h4 class="fw-bold text-white mb-3"><i class="fa-solid fa-network-wired me-2 text-purple"></i>Career Progression Dependency Tree</h4>
+                    <p class="text-secondary small mb-4">Roles transition statuses automatically based on minimum dynamic matrix baseline requirements.</p>
+
+                    <div class="tree-node-wrapper mt-2 ms-3">
+                        
+                        <!-- Tree Node item 1 -->
+                        <div class="tree-node-item" id="nodeWebDev">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="text-white fw-bold mb-1">Web Development Stream</h6>
+                                    <span class="text-secondary small">Entry Baseline Node Requirement</span>
+                                </div>
+                                <span class="badge rounded-pill bg-dark border border-secondary border-opacity-25 text-white" id="badgeWebDev">Locked</span>
+                            </div>
+                        </div>
+
+                        <!-- Tree Node item 2 -->
+                        <div class="tree-node-item" id="nodeUIUX">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="text-white fw-bold mb-1">UI/UX Designer Tier Matrix</h6>
+                                    <span class="text-secondary small">Requires Focus Profile Mapping Matrix &ge; 65%</span>
+                                </div>
+                                <span class="badge rounded-pill bg-dark border border-secondary border-opacity-25 text-white" id="badgeUIUX">Locked</span>
+                            </div>
+                        </div>
+
+                        <!-- Tree Node item 3 -->
+                        <div class="tree-node-item" id="nodeDigitalMarketer">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="text-white fw-bold mb-1">Digital Marketing Optimization Expert</h6>
+                                    <span class="text-secondary small">Requires Skill Matrix Baseline &ge; 55% + Consistency &ge; 60%</span>
+                                </div>
+                                <span class="badge rounded-pill bg-dark border border-secondary border-opacity-25 text-white" id="badgeDigitalMarketer">Locked</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Section 3: Deep-Dive Role Specification Matrix Details Grid Layout -->
+        <h3 class="fw-bold text-white mb-4"><i class="fa-solid fa-chart-bar me-2 text-success"></i>Direct Market Target Matrix Cross-Match</h3>
+        <div class="row g-4">
+            
+            <!-- Target Card 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="role-spec-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-primary bg-opacity-10 text-primary px-2.5 py-1.5 rounded" id="cardRatioWebDev">0% Match</span>
+                            <i class="fa-solid fa-code text-secondary fs-5"></i>
+                        </div>
+                        <h5 class="text-white fw-bold mb-2">Web Developer</h5>
+                        <p class="text-secondary small lh-lg mb-4">
+                            Engineering complex semantic structures, application state logic operations, and dynamic API micro-service data feeds.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="d-flex gap-2 mb-3 flex-wrap">
+                            <span class="badge bg-secondary bg-opacity-25 text-white-50 fw-normal">JavaScript</span>
+                            <span class="badge bg-secondary bg-opacity-25 text-white-50 fw-normal">DOM Node API</span>
+                        </div>
+                        <button class="btn btn-dark w-100 border border-secondary border-opacity-10 rounded-3 text-white small py-2">Lock In Track</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Target Card 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="role-spec-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-purple bg-opacity-10 text-purple px-2.5 py-1.5 rounded" id="cardRatioUIUX">0% Match</span>
+                            <i class="fa-solid fa-bezier-curve text-secondary fs-5"></i>
+                        </div>
+                        <h5 class="text-white fw-bold mb-2">UI/UX Designer</h5>
+                        <p class="text-secondary small lh-lg mb-4">
+                            Formulating interaction architectures, glassmorphic UI systems design layouts, and cognitive interface behavioral user testing blueprints.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="d-flex gap-2 mb-3 flex-wrap">
+                            <span class="badge bg-secondary bg-opacity-25 text-white-50 fw-normal">Figma Core</span>
+                            <span class="badge bg-secondary bg-opacity-25 text-white-50 fw-normal">Wireframes</span>
+                        </div>
+                        <button class="btn btn-dark w-100 border border-secondary border-opacity-10 rounded-3 text-white small py-2">Lock In Track</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Target Card 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="role-spec-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-success bg-opacity-10 text-emerald px-2.5 py-1.5 rounded" id="cardRatioDigiMark">0% Match</span>
+                            <i class="fa-solid fa-magnifying-glass-chart text-secondary fs-5"></i>
+                        </div>
+                        <h5 class="text-white fw-bold mb-2">Digital Marketer</h5>
+                        <p class="text-secondary small lh-lg mb-4">
+                            Structuring campaign analytics algorithms, search landscape optimizations, and target user behavioral trends tracking parameters.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="d-flex gap-2 mb-3 flex-wrap">
+                            <span class="badge bg-secondary bg-opacity-25 text-white-50 fw-normal">SEO Matrices</span>
+                            <span class="badge bg-secondary bg-opacity-25 text-white-50 fw-normal">Data Funnels</span>
+                        </div>
+                        <button class="btn btn-dark w-100 border border-secondary border-opacity-10 rounded-3 text-white small py-2">Lock In Track</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Script Application Logic Framework Handles Math Calculations Live -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const fallbackMatrixRecord = { focusValue: 60, skillValue: 70, consistencyValue: 65, totalPlatformPoints: 100, isCompleted: true };
+
+        // DOM Handle Queries Configurations
+        const sliderFocus = document.getElementById('sliderFocus');
+        const sliderSkill = document.getElementById('sliderSkill');
+        const sliderConsistency = document.getElementById('sliderConsistency');
+
+        const lblFocus = document.getElementById('lblFocus');
+        const lblSkill = document.getElementById('lblSkill');
+        const lblConsistency = document.getElementById('lblConsistency');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const platformStorageBlob = localStorage.getItem('careerguide_user_analytics');
+            const data = platformStorageBlob ? JSON.parse(platformStorageBlob) : fallbackMatrixRecord;
+
+            // Seed user values directly inside the control elements sliders values tracking states
+            sliderFocus.value = data.focusValue || 50;
+            sliderSkill.value = data.skillValue || 50;
+            sliderConsistency.value = data.consistencyValue || 50;
+
+            executeSimulationMathematicsUpdate();
+        });
+
+        function executeSimulationMathematicsUpdate() {
+            const fVal = parseInt(sliderFocus.value);
+            const sVal = parseInt(sliderSkill.value);
+            const cVal = parseInt(sliderConsistency.value);
+
+            // Update user status labels
+            lblFocus.innerText = `${fVal}%`;
+            lblSkill.innerText = `${sVal}%`;
+            lblConsistency.innerText = `${cVal}%`;
+
+            // Calculate exact geometric positions for the miniature sandbox radar polygon map
+            const fRad = (fVal / 100) * 75; const fX = 110; const fY = 90 - fRad;
+            const sRad = (sVal / 100) * 75;
+            const sX = 110 + (sRad * Math.sin(120 * Math.PI / 180));
+            const sY = 90 - (sRad * Math.cos(120 * Math.PI / 180));
+            const cRad = (cVal / 100) * 75;
+            const cX = 110 + (cRad * Math.sin(240 * Math.PI / 180));
+            const cY = 90 - (cRad * Math.cos(240 * Math.PI / 180));
+            document.getElementById('sandboxPolygon').setAttribute('points', `${fX},${fY} ${sX},${sY} ${cX},${cY}`);
+
+            // Calculate mathematical weights matching for individual roles parameters
+            // Web Developer Weight Metrics Formulas Base Calculation
+            const matchWebDev = Math.min(Math.round((sVal * 0.5) + (fVal * 0.3) + (cVal * 0.2)), 100);
+            // UI/UX Weight Formulas Base Calculation
+            const matchUIUX = Math.min(Math.round((fVal * 0.6) + (sVal * 0.3) + (cVal * 0.1)), 100);
+            // Digital Marketer Weight Formulas Base Calculation
+            const matchDigiMark = Math.min(Math.round((cVal * 0.5) + (sVal * 0.3) + (fVal * 0.2)), 100);
+
+            // Write matching calculations out directly to UI cards
+            document.getElementById('cardRatioWebDev').innerText = `${matchWebDev}% Match`;
+            document.getElementById('cardRatioUIUX').innerText = `${matchUIUX}% Match`;
+            document.getElementById('cardRatioDigiMark').innerText = `${matchDigiMark}% Match`;
+
+            const averageGlobalAggregateRatio = Math.round((matchWebDev + matchUIUX + matchDigiMark) / 3);
+            document.getElementById('globalMatchRatio').innerText = `${averageGlobalAggregateRatio}% Match`;
+
+            // Evaluate dependency tree structures algorithms nodes statuses updates
+            evaluateTreeNodeState('nodeWebDev', 'badgeWebDev', (sVal >= 30), "Unlocked", "Basic Active");
+            evaluateTreeNodeState('nodeUIUX', 'badgeUIUX', (fVal >= 65), "Unlocked", "Focus Deficit");
+            evaluateTreeNodeState('nodeDigitalMarketer', 'badgeDigitalMarketer', (sVal >= 55 && cVal >= 60), "Unlocked", "Vector Divergent");
+        }
+
+        function evaluateTreeNodeState(nodeId, badgeId, validationPassCondition, activeStringText, lockedFallbackStringText) {
+            const targetNodeElement = document.getElementById(nodeId);
+            const targetBadgeElement = document.getElementById(badgeId);
+
+            if (validationPassCondition) {
+                targetNodeElement.className = "tree-node-item state-unlocked";
+                targetBadgeElement.innerText = activeStringText;
+                targetBadgeElement.className = "badge rounded-pill bg-success text-white";
+            } else {
+                targetNodeElement.className = "tree-node-item state-locked";
+                targetBadgeElement.innerText = lockedFallbackStringText;
+                targetBadgeElement.className = "badge rounded-pill bg-dark border border-secondary border-opacity-25 text-white-50";
+            }
+        }
+
+        // Attach event listeners to update calculations dynamically as user drags the slider
+        sliderFocus.addEventListener('input', executeSimulationMathematicsUpdate);
+        sliderSkill.addEventListener('input', executeSimulationMathematicsUpdate);
+        sliderConsistency.addEventListener('input', executeSimulationMathematicsUpdate);
+    </script>
+</body>
+</html>
